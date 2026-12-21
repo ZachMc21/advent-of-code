@@ -1,11 +1,9 @@
 #Sources: https://www.geeksforgeeks.org/python/how-to-read-from-a-file-in-python/
 
 # Open the file in read mode
-file = open("input.txt", "r")
-
+file = open("01-input.txt", "r")
 # Read the entire content of the file
 content = file.read()
-
 # Close the file
 file.close()
 
@@ -14,9 +12,6 @@ raw_data_len = len(entries)
 for i in range(0, raw_data_len):
     entries[i] = int(entries[i])
 print(entries)
-
-# num_keys = 999-99 #max value - number of 0xx
-# frequency_list = [0]*1000
 
 entries.sort()
 print("ORIGINAL LIST, SORTED:")
@@ -48,8 +43,22 @@ for i in range(0, 3):
     max_values.append(val)
     d_sorted.pop(val)
 
-print("FINAL ANSWER")
-ans = 1
+print("FINAL ANSWER - PART 1")
+ans_max = 1
 for i in range(0, len(max_values)):
-    ans = ans * max_values[i]
-print("Three highest keys, multipled together: " + str(ans))
+    ans_max = ans_max * max_values[i]
+print("Three highest keys, multipled together: " + str(ans_max))
+
+print("THREE LOWEST KEYS")
+min_values = []
+for i in range(0, 3):
+    val = min(d_sorted, key=d_sorted.get)
+    min_values.append(val)
+    d_sorted.pop(val)
+print(min_values)
+
+print("FINAL ANSWER - PART 2")
+ans_min = 1
+for i in range(0, len(min_values)):
+    ans_min = ans_min * min_values[i]
+print("Three lowest keys, multipled together: " + str(ans_min))
