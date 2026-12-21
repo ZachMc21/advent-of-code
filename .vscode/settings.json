@@ -1,0 +1,12 @@
+{
+    "python.pythonPath": "C:/Users/Zach M/AppData/Local/Python/pythoncore-3.14-64",
+    "python.terminal.executeInFileDir": true,
+    "python-envs.pythonProjects": [
+        {
+            "path": "2026",
+            "envManager": "ms-python.python:venv",
+            "packageManager": "ms-python.python:pip"
+        }
+    ],
+    "python.REPL.sendToNativeREPL": true,
+}
