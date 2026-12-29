@@ -1,0 +1,29 @@
+width = len(content[0])
+height = len(content)
+square_ct = 0
+
+def findSquare(r_start, c_start):
+
+    #Maximum size of a square is determined by the smaller available number of coordinates
+    if (width-c_start) > (height-r_start):
+        square_size_max = height - r_start
+    else:
+        square_size_max = width - c_start
+        
+    print("Starting at " + str(c_start) + ", " + str(r_start) + ". Max square size is " + str(square_size_max))
+
+    for i in range(1, square_size_max):
+        #TODO The "Square found" condition is always failing. Why?
+        lower_left = content[r_start+i][c_start]
+        upper_right = content[r_start][c_start+i]
+        lower_right = content[r_start+i][c_start+i]
+        print("LL: " + lower_left)
+        print("UR: " + upper_right)
+        print("LR: " + lower_right)
+
+        if lower_left=='#' and upper_right=='#' and lower_right=='#':
+            print("Square found.")
+            return True
+        else: 
+            print("No square found.")
+            return False

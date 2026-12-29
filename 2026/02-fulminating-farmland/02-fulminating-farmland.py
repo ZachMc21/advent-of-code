@@ -39,4 +39,29 @@ print(dist)
 #Attempted answers (too high): 3900
 #Attempted answers: 3897
 
-#Final answer: 3895
+#Part 1 final answer: 3895
+
+#Part 2: rearrange content for maximum distance
+r_ct, o_ct, y_ct, g_ct, b_ct, v_ct = 0, 0, 0, 0, 0, 0
+for i in range(0, len(content)):
+    match content[i]:
+        case "r": r_ct+=1
+        case "o": o_ct+=1
+        case "y": y_ct+=1
+        case "g": g_ct+=1
+        case "b": b_ct+=1
+        case "v": v_ct+=1
+        case _: print("Error: invalid waypoint value")
+
+r_ct-=1
+o_ct-=1
+y_ct-=1
+g_ct-=1
+b_ct-=1
+v_ct-=1
+max_dist = r_ct*6 + getDistance('r', 'v') + v_ct*6 + getDistance('v', 'b') + + b_ct*6 + getDistance('b', 'g') + g_ct*6 + getDistance('g', 'y') + y_ct*6 + getDistance('y', 'o') + o_ct*6
+print(max_dist)
+
+#Attempted answers (too high): 6373
+
+#Part 2 final answer: 6337
